@@ -4,6 +4,9 @@ Newest first.
 
 ## December 2026
 
+**react-chat #30: Bump qs from 6.16.0 to 6.16.3** · [PR #30](https://github.com/travis-horton/react-chat/pull/30) · merged 26.1214.0939 · v1.2.6
+- Behind the scenes: an automatic dependency update — "Bump qs from 6.16.0 to 6.16.3".
+
 **react-chat #31: Dependabot's updates merge themselves** · [PR #31](https://github.com/travis-horton/react-chat/pull/31) · merged 26.1214.0938 · v1.2.5
 - Behind the scenes: a new automatic job merges each library update from Dependabot as soon as it opens, then asks the change-log job to record it, so the updates keep landing without anyone clicking merge.
 

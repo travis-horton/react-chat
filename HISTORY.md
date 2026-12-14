@@ -4,6 +4,9 @@ Newest first.
 
 ## December 2026
 
+**react-chat #29: Bump body-parser from 1.20.8 to 1.20.9** · [PR #29](https://github.com/travis-horton/react-chat/pull/29) · merged 26.1214.0953 · v1.2.7
+- Behind the scenes: an automatic dependency update — "Bump body-parser from 1.20.8 to 1.20.9".
+
 **react-chat #30: Bump qs from 6.16.0 to 6.16.3** · [PR #30](https://github.com/travis-horton/react-chat/pull/30) · merged 26.1214.0939 · v1.2.6
 - Behind the scenes: an automatic dependency update — "Bump qs from 6.16.0 to 6.16.3".
 

@@ -4,6 +4,9 @@ Newest first.
 
 ## December 2026
 
+**react-chat #32: library updates retry their merge instead of getting stuck** · [PR #32](https://github.com/travis-horton/react-chat/pull/32) · merged 26.1214.1001 · v1.2.8
+- Behind the scenes: the automatic Dependabot merge now retries when another update lands first, so a near-simultaneous pair no longer leaves one waiting by hand.
+
 **react-chat #29: Bump body-parser from 1.20.8 to 1.20.9** · [PR #29](https://github.com/travis-horton/react-chat/pull/29) · merged 26.1214.0953 · v1.2.7
 - Behind the scenes: an automatic dependency update — "Bump body-parser from 1.20.8 to 1.20.9".
 

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## December 2026
+
+**react-chat #28: Bump ws, engine.io and socket.io-adapter** · [PR #28](https://github.com/travis-horton/react-chat/pull/28) · merged 26.1214.0928 · v1.2.4
+- Behind the scenes: an automatic dependency update — "Bump ws, engine.io and socket.io-adapter".
+
 ## October 2026
 
 **react-chat #26: the change log keeper, refreshed (current checkout step)** · [PR #26](https://github.com/travis-horton/react-chat/pull/26) · merged 26.1017.1357 · v1.2.3

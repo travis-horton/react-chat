@@ -4,6 +4,12 @@ Newest first.
 
 ## December 2026
 
+**react-chat #33: the chat serves its own scripts** · [PR #33](https://github.com/travis-horton/react-chat/pull/33) · merged 26.1226.1558 · v1.2.9
+- Behind the scenes: everything the chat page needs now comes from the chat itself, and its code is prepared ahead of time instead of in each visitor's browser, so there is less to download. New tests, run with `npm test`, check that the page's scripts are all there and up to date.
+  Try it: open Terminal and paste
+      cd ~/code/react-chat && git pull && npm install && PORT=8081 npm start
+  then open http://localhost:8081 in two browser windows and join with a different name in each.
+
 **react-chat #32: library updates retry their merge instead of getting stuck** · [PR #32](https://github.com/travis-horton/react-chat/pull/32) · merged 26.1214.1001 · v1.2.8
 - Behind the scenes: the automatic Dependabot merge now retries when another update lands first, so a near-simultaneous pair no longer leaves one waiting by hand.
 

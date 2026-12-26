@@ -4,7 +4,8 @@
   "description": "building a chat server/client with react",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild src/client.jsx --outfile=static/client.js --log-level=warning --banner:js=\"// Built from src/client.jsx by 'npm run build'. Edit that file, not this one.\"",
+    "test": "node --test test/*.test.js",
     "start": "node server.js"
   },
   "keywords": [
@@ -16,5 +17,8 @@
   "dependencies": {
     "express": "^4.18.2",
     "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

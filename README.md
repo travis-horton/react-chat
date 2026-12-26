@@ -9,6 +9,20 @@ this is an attempt to rebuild my chat client/server with a react DOM interface
 `BASE_PATH` moves the whole chat (the page, its files and the live connection)
 under a path; that is how www.travish.com/chat/ serves it.
 
+## changing the page
+
+The page's code is `src/client.jsx`. Browsers can't read JSX, so what is served
+is `static/client.js`, built from it and committed. After an edit:
+
+    npm run build
+    npm test        # also fails if static/client.js was not rebuilt
+
+React and ReactDOM are served from `static/vendor/`: version 16.14.0, the exact
+files from the npm packages (MIT, `static/vendor/LICENSE`; `npm test` checks
+their fingerprints). They are kept as files, not as a dependency, so an
+automatic update can't swap them: React 19 no longer ships a build a plain page
+can load.
+
 ## as a container
 
     docker build -t react-chat .

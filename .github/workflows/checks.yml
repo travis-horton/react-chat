@@ -1,0 +1,34 @@
+# `npm test` on every pull request (26.1226).
+#
+# It reports; it does not block. dependabot-auto-merge.yml merges an automatic
+# update without waiting for this, so a red result can appear after the merge.
+#
+# Each `uses:` is pinned to a full commit, its release in the comment: a tag can
+# be moved to other code, a commit cannot.
+name: checks
+
+on: pull_request
+
+# The token can read the repository and nothing else. No secrets are used.
+permissions:
+  contents: read
+
+# A newer push to the same pull request replaces the run in progress.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24 # the Dockerfile's version: move both together
+      # No package's install script runs; the tests don't need any.
+      - run: npm ci --ignore-scripts
+      - run: npm test

@@ -17,6 +17,8 @@ is `static/client.js`, built from it and committed. After an edit:
     npm run build
     npm test        # also fails if static/client.js was not rebuilt
 
+GitHub runs `npm test` on every pull request too (`.github/workflows/checks.yml`).
+
 React and ReactDOM are served from `static/vendor/`: version 16.14.0, the exact
 files from the npm packages (MIT, `static/vendor/LICENSE`; `npm test` checks
 their fingerprints). They are kept as files, not as a dependency, so an

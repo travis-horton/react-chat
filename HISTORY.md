@@ -4,6 +4,9 @@ Newest first.
 
 ## December 2026
 
+**react-chat #34: the chat's tests run by themselves** · [PR #34](https://github.com/travis-horton/react-chat/pull/34) · merged 26.1227.2043 · v1.2.10
+- Behind the scenes: GitHub now runs the chat's tests on every proposed change and shows whether they passed. They check that the page's scripts are the right ones, up to date, and served.
+
 **react-chat #33: the chat serves its own scripts** · [PR #33](https://github.com/travis-horton/react-chat/pull/33) · merged 26.1226.1558 · v1.2.9
 - Behind the scenes: everything the chat page needs now comes from the chat itself, and its code is prepared ahead of time instead of in each visitor's browser, so there is less to download. New tests, run with `npm test`, check that the page's scripts are all there and up to date.
   Try it: open Terminal and paste

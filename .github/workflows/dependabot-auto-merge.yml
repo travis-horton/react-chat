@@ -1,14 +1,20 @@
 # Dependabot updates merge themselves (26.1016, Travis: "an auto-merge workflow would be cool").
 #
-# This repo is dormant: nothing runs or deploys from it, and main requires no checks, so a
-# Dependabot PR is merged as soon as it opens or is rebased. A PR that cannot merge yet (a
-# conflict after a neighbour landed first) fails this run harmlessly; Dependabot rebases it,
-# and that push (`synchronize`) runs this again and merges it.
+# When a Dependabot PR opens or is rebased, `npm test` runs on it, and if it passes the PR is
+# merged. A PR that cannot merge yet (a conflict after a neighbour landed first) fails this run
+# harmlessly; Dependabot rebases it, and that push (`synchronize`) runs this again.
 #
 # Retry (26.1214): when two updates land at almost the same moment, the second merge can fail
 # with "Base branch was modified" and nothing re-runs it (no conflict, so no rebase), leaving
 # the PR open for days (templates#15, wander#43/#45, 26.1205-1209). The merge step now tries
 # up to 6 times, 20 s apart, and stops early if the PR is already merged or closed.
+#
+# Tests first (26.1230): main requires no checks, so nothing outside this file would stop a
+# broken update. `merge` therefore `needs: test`: if `test` fails, is cancelled, times out or is
+# skipped, GitHub skips `merge` and the PR stays open for a person. (Don't add always() or
+# !cancelled() to merge's `if`: either one would switch that off.) The tests run the update's own
+# code, so they get a machine of their own and a token that can only read; the token that can
+# write exists only in `merge`, which runs nothing from the PR.
 #
 # HISTORY.md: a merge made with GITHUB_TOKEN starts no other workflow, so history.yml's
 # `append` job would never see it. The last step starts history.yml by hand instead —
@@ -18,15 +24,38 @@ name: dependabot auto-merge
 
 on: pull_request
 
+# What a job gets unless it asks for more; only `merge` does.
 permissions:
-  contents: write # merge
-  pull-requests: write # merge
-  actions: write # start history.yml
+  contents: read
 
 jobs:
-  merge:
+  # The same steps as checks.yml: change them together. No secrets are used here.
+  test:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # Pinned to full commits, as in checks.yml.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24 # the Dockerfile's version: move both together
+      # No package's install script runs; the tests don't need any.
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
+  merge:
+    needs: test
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # merge
+      pull-requests: write # merge
+      actions: write # start history.yml
     steps:
       - id: meta
         uses: dependabot/fetch-metadata@v3
@@ -36,6 +65,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
+          # The commit `test` ran on. If the PR has moved since, the merge is refused; the newer
+          # push has its own run, which tests that commit and merges it.
+          TESTED: ${{ github.event.pull_request.head.sha }}
           DEPS: ${{ steps.meta.outputs.dependency-names }}
           UPDATE: ${{ steps.meta.outputs.update-type }}
         run: |
@@ -43,7 +75,7 @@ jobs:
           for try in 1 2 3 4 5 6; do
             state=$(gh pr view "$PR_URL" --json state -q .state)
             if [ "$state" != OPEN ]; then echo "PR is $state; nothing to merge"; exit 0; fi
-            if gh pr merge --merge "$PR_URL"; then exit 0; fi
+            if gh pr merge --merge --match-head-commit "$TESTED" "$PR_URL"; then exit 0; fi
             echo "merge try $try failed; waiting 20 s"
             sleep 20
           done

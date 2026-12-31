@@ -4,6 +4,9 @@ Newest first.
 
 ## December 2026
 
+**react-chat #36: Bump ws from 8.23.2 to 8.23.4** · [PR #36](https://github.com/travis-horton/react-chat/pull/36) · merged 26.1231.1048 · v1.2.12
+- Behind the scenes: an automatic dependency update — "Bump ws from 8.23.2 to 8.23.4".
+
 **react-chat #35: library updates wait for the tests** · [PR #35](https://github.com/travis-horton/react-chat/pull/35) · merged 26.1231.1046 · v1.2.11
 - Behind the scenes: an automatic library update is now merged only after the chat's tests pass on it. If they fail, the update stays open for a person to look at; before, it was merged as soon as it opened, tested or not.
 

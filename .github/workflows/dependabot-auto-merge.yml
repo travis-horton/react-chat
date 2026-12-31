@@ -14,7 +14,7 @@
 # skipped, GitHub skips `merge` and the PR stays open for a person. (Don't add always() or
 # !cancelled() to merge's `if`: either one would switch that off.) The tests run the update's own
 # code, so they get a machine of their own and a token that can only read; the token that can
-# write exists only in `merge`, which runs nothing from the PR.
+# write exists only in `merge`, which runs none of the update's library code.
 #
 # HISTORY.md: a merge made with GITHUB_TOKEN starts no other workflow, so history.yml's
 # `append` job would never see it. The last step starts history.yml by hand instead —
@@ -65,7 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-          # The commit `test` ran on. If the PR has moved since, the merge is refused; the newer
+          # The update's commit that `test` checked, merged with main as it was then. If the PR has moved since, the merge is refused; the newer
           # push has its own run, which tests that commit and merges it.
           TESTED: ${{ github.event.pull_request.head.sha }}
           DEPS: ${{ steps.meta.outputs.dependency-names }}

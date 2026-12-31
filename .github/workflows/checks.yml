@@ -1,7 +1,8 @@
 # `npm test` on every pull request (26.1226).
 #
-# It reports; it does not block. dependabot-auto-merge.yml merges an automatic
-# update without waiting for this, so a red result can appear after the merge.
+# It reports; it does not block. dependabot-auto-merge.yml doesn't wait for this
+# run: it runs the same tests itself and merges an automatic update only if they
+# pass. The steps are the same in both files: change them together.
 #
 # Each `uses:` is pinned to a full commit, its release in the comment: a tag can
 # be moved to other code, a commit cannot.

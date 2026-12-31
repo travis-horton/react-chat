@@ -23,7 +23,7 @@ Newest first.
 - Behind the scenes: an automatic dependency update — "Bump qs from 6.16.0 to 6.16.3".
 
 **react-chat #31: Dependabot's updates merge themselves** · [PR #31](https://github.com/travis-horton/react-chat/pull/31) · merged 26.1214.0938 · v1.2.5
-- Behind the scenes: a new automatic job merges each library update from Dependabot as soon as it opens, then asks the change-log job to record it, so the updates keep landing without anyone clicking merge.
+- Behind the scenes: a new automatic job merges each library update from Dependabot as soon as it opens, then asks the change-log job to record it, so the updates keep landing without anyone clicking merge. (Later corrected on 26.1230: an update is now merged only after the chat's tests pass on it.)
 
 **react-chat #28: Bump ws, engine.io and socket.io-adapter** · [PR #28](https://github.com/travis-horton/react-chat/pull/28) · merged 26.1214.0928 · v1.2.4
 - Behind the scenes: an automatic dependency update — "Bump ws, engine.io and socket.io-adapter".

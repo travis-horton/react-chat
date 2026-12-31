@@ -4,6 +4,9 @@ Newest first.
 
 ## December 2026
 
+**react-chat #35: library updates wait for the tests** · [PR #35](https://github.com/travis-horton/react-chat/pull/35) · merged 26.1231.1046 · v1.2.11
+- Behind the scenes: an automatic library update is now merged only after the chat's tests pass on it. If they fail, the update stays open for a person to look at; before, it was merged as soon as it opened, tested or not.
+
 **react-chat #34: the chat's tests run by themselves** · [PR #34](https://github.com/travis-horton/react-chat/pull/34) · merged 26.1227.2043 · v1.2.10
 - Behind the scenes: GitHub now runs the chat's tests on every proposed change and shows whether they passed. They check that the page's scripts are the right ones, up to date, and served.
 

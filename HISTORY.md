@@ -81,7 +81,7 @@ Newest first.
 
 ## December 2019
 
-**A blank line, and two security version numbers raised** · [commits](https://github.com/travis-horton/react-chat/commits/master?since=2019-12-14&until=2019-12-14) · merged 19.1214.1032 · v0.3.1
+**A blank line, and two security version numbers raised** · [commits](https://github.com/travis-horton/react-chat/commits/main?since=2019-12-14&until=2019-12-14) · merged 19.1214.1032 · v0.3.1
 - **[Blank line](https://github.com/travis-horton/react-chat/commit/d0f45ca)** · merged 19.1214.1029
   Behind the scenes: removed an empty line at the top of the chat server's program. Nothing changed in how it runs.
 - **[Version numbers](https://github.com/travis-horton/react-chat/commit/175d564)** · merged 19.1214.1032
@@ -103,7 +103,7 @@ Newest first.
 
 ## August 2018
 
-**The chat server back on, and React's first hello** · [commits](https://github.com/travis-horton/react-chat/commits/master?since=2018-08-19&until=2018-08-19) · merged 18.0819.1504 · v0.2.1
+**The chat server back on, and React's first hello** · [commits](https://github.com/travis-horton/react-chat/commits/main?since=2018-08-19&until=2018-08-19) · merged 18.0819.1504 · v0.2.1
 - **[Hello from React](https://github.com/travis-horton/react-chat/commit/93ec04f)** · merged 18.0819.1502
   New: the page now loads React in the browser and shows one heading, "Hello from function component".
   Fixed: the chat server starts again; the 18.0730 change had switched it off. The old chat box is still gone from the page, so the chat can't be used from it.
@@ -112,13 +112,13 @@ Newest first.
 
 ## July 2018
 
-**First step toward React, and the chat switched off** · [commits](https://github.com/travis-horton/react-chat/commits/master?since=2018-07-30&until=2018-07-30) · merged 18.0730.1647 · v0.2.0
+**First step toward React, and the chat switched off** · [commits](https://github.com/travis-horton/react-chat/commits/main?since=2018-07-30&until=2018-07-30) · merged 18.0730.1647 · v0.2.0
 - **[React attempt](https://github.com/travis-horton/react-chat/commit/78077e3)** · merged 18.0730.1615
   Removed: the working chat. The chat box came off the page and the whole chat server was switched off, replaced by a line meant to show "Hello, world!"; that line was put in the server rather than the page, where it can't run, so the app no longer started at all (until 18.0819).
 - **[Unused pieces](https://github.com/travis-horton/react-chat/commit/1f3ea2c)** · merged 18.0730.1647
   Behind the scenes: removed two unused lines from the server's program.
 
-**Day one: the chat app** · [commits](https://github.com/travis-horton/react-chat/commits/master?since=2018-07-29&until=2018-07-29) · merged 18.0729.1545 · v0.1.0
+**Day one: the chat app** · [commits](https://github.com/travis-horton/react-chat/commits/main?since=2018-07-29&until=2018-07-29) · merged 18.0729.1545 · v0.1.0
 - **[The chat](https://github.com/travis-horton/react-chat/commit/872759b)** · merged 18.0729.1514
   New: a chat room that runs in the browser, brought over from an earlier version to be rebuilt with React. It asks for a user name (and asks again if that one is taken), lists who's online and when they joined, shows the latest 20 messages with their times, lets you change your name and announces the change; everything typed is turned into lowercase. It opened at the address "/index" on port 8081.
 - **[Building blocks](https://github.com/travis-horton/react-chat/commit/d376015)** · merged 18.0729.1525
